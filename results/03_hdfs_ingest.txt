@@ -1,0 +1,20 @@
+--- hdfs dfs -ls -h /gridpulse/raw
+Found 3 items
+-rw-r--r--   1 krishjoshi supergroup    900.5 K 2026-12-12 00:23 /gridpulse/raw/meters.csv
+-rw-r--r--   1 krishjoshi supergroup    346.3 M 2026-12-12 00:23 /gridpulse/raw/readings_raw.csv
+-rw-r--r--   1 krishjoshi supergroup     87.7 M 2026-12-12 00:23 /gridpulse/raw/readings_raw.parquet
+--- hdfs dfs -du -h /gridpulse
+0        0        /gridpulse/analytics
+0        0        /gridpulse/curated
+434.9 M  434.9 M  /gridpulse/raw
+--- hdfs fsck /gridpulse/raw/readings_raw.csv -files -blocks
+FSCK started by krishjoshi (auth:SIMPLE) from /127.0.0.1 for path /gridpulse/raw/readings_raw.csv at Sat Dec 12 00:23:13 IST 2026
+/gridpulse/raw/readings_raw.csv 363144053 bytes, replicated: replication=1, 6 block(s):  OK
+Status: HEALTHY
+Replicated Blocks:
+ Total size:	363144053 B
+ Total blocks (validated):	6 (avg. block size 60524008 B)
+ Average block replication:	1.0
+ Total size:	0 B
+ Average block group size:	0.0
+The filesystem under path '/gridpulse/raw/readings_raw.csv' is HEALTHY

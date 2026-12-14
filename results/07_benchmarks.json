@@ -1,0 +1,59 @@
+{
+  "csv_vs_parquet": {
+    "rows": 5488688,
+    "csv_mb": 346.3,
+    "parquet_mb": 87.7,
+    "csv_median_s": 1.231,
+    "csv_runs": [
+      1.9,
+      1.41,
+      1.23,
+      1.14,
+      1.24
+    ],
+    "parquet_median_s": 0.228,
+    "parquet_runs": [
+      0.93,
+      0.3,
+      0.22,
+      0.23,
+      0.23
+    ],
+    "size_reduction_pct": 74.7,
+    "speedup_x": 5.4,
+    "same_result": true
+  },
+  "partitions": {
+    "512MB": {
+      "tasks": 4,
+      "median_s": 0.265
+    },
+    "64MB": {
+      "tasks": 6,
+      "median_s": 0.284
+    },
+    "32MB": {
+      "tasks": 11,
+      "median_s": 0.263
+    },
+    "16MB": {
+      "tasks": 20,
+      "median_s": 0.274
+    },
+    "4MB": {
+      "tasks": 60,
+      "median_s": 0.353
+    },
+    "1MB": {
+      "tasks": 135,
+      "median_s": 0.383
+    }
+  },
+  "pruning": {
+    "full_scan_s": 0.106,
+    "partition_pruned_s": 0.041,
+    "speedup_x": 2.59,
+    "partition_filter_in_plan": true,
+    "curated_parquet_mb": 99.3
+  }
+}

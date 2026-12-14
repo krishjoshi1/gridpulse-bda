@@ -1,0 +1,17 @@
+{
+  "seed_source": "POSOCO/Grid-India daily state Energy Met via robbieandrew.github.io/india",
+  "seed_rows_total_days": 5083,
+  "seed_columns": 145,
+  "seed_days_used": 365,
+  "states": 12,
+  "meters": 15000,
+  "raw_reading_rows": 5488688,
+  "clean_rows_expected": 5475000,
+  "null_kwh_injected": 81920,
+  "glitches_injected": 2743,
+  "duplicates_injected": 13688,
+  "theft_meters": 750,
+  "confuser_meters": 1994,
+  "csv_mb": 363.1,
+  "parquet_mb": 92.0
+}

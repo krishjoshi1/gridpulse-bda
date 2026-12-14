@@ -1,0 +1,11 @@
+{
+  "raw_rows": 5488688,
+  "after_dedup": 5475000,
+  "duplicates_removed": 13688,
+  "glitches_nulled": 2687,
+  "null_kwh_before_imputation": 84607,
+  "imputed_rows": 84607,
+  "curated_rows": 5475000,
+  "bills": 180000,
+  "etl_seconds": 76.8
+}

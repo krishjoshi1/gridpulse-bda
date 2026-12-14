@@ -1,0 +1,144 @@
+{
+  "rows": {
+    "readings": 5475000,
+    "bills": 180000,
+    "meters": 15000
+  },
+  "cross_check": [
+    {
+      "query": "Q1 revenue per category",
+      "match": true,
+      "spark_result": {
+        "Industrial": 798158686.0,
+        "Commercial": 322465425.0,
+        "Domestic": 191080010.0,
+        "Agricultural": 16507699.0
+      }
+    },
+    {
+      "query": "Q2 high-value consumers (> Rs 5 lakh)",
+      "match": true,
+      "spark_result": {
+        "Industrial": 732,
+        "Commercial": 6
+      }
+    },
+    {
+      "query": "Q3 top category",
+      "match": true,
+      "spark_result": "Industrial"
+    },
+    {
+      "query": "Q4 Commercial revenue by state (top-5)",
+      "match": true,
+      "spark_result": [
+        [
+          "Karnataka",
+          52365355.0
+        ],
+        [
+          "Maharashtra",
+          44955311.0
+        ],
+        [
+          "Uttar Pradesh",
+          30470909.0
+        ]
+      ]
+    },
+    {
+      "query": "Q6 NTL rule confusion matrix",
+      "match": true,
+      "spark_result": {
+        "Spark": [
+          707,
+          194,
+          43,
+          14056
+        ],
+        "MongoDB": [
+          707,
+          194,
+          43,
+          14056
+        ]
+      }
+    }
+  ],
+  "feature_rows": 15000,
+  "feature_seconds": 9.0,
+  "model": {
+    "test_meters": 4422,
+    "test_theft": 231,
+    "auc_roc": 0.9991,
+    "auc_pr": 0.9833,
+    "random_forest": {
+      "TP": 228,
+      "FP": 39,
+      "FN": 3,
+      "TN": 4152,
+      "precision": 0.854,
+      "recall": 0.987,
+      "f1": 0.916,
+      "accuracy": 0.9905
+    },
+    "q6_rule_same_test_set": {
+      "TP": 217,
+      "FP": 61,
+      "FN": 14,
+      "TN": 4130,
+      "precision": 0.781,
+      "recall": 0.939,
+      "f1": 0.853,
+      "accuracy": 0.983
+    },
+    "train_seconds": 8.7,
+    "class_weight_for_theft": 19.0,
+    "feature_importance": [
+      [
+        "rel_ratio_30",
+        0.332
+      ],
+      [
+        "rel_ratio_90",
+        0.321
+      ],
+      [
+        "ratio_90",
+        0.189
+      ],
+      [
+        "tamper_events_90d",
+        0.053
+      ],
+      [
+        "low_day_frac",
+        0.036
+      ],
+      [
+        "peak_ratio_change",
+        0.031
+      ],
+      [
+        "vol_change",
+        0.015
+      ],
+      [
+        "vol7_recent",
+        0.01
+      ],
+      [
+        "cv_last30",
+        0.008
+      ],
+      [
+        "weekend_weekday_ratio",
+        0.003
+      ],
+      [
+        "sanctioned_load_kw",
+        0.002
+      ]
+    ]
+  }
+}

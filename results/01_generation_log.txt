@@ -1,0 +1,44 @@
+code/01_generate_dataset.py:48: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  seed["date"] = pd.to_datetime(seed["yyyymmdd"].astype(str))
+code/01_generate_dataset.py:57: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  dow = dates.dayofweek.to_numpy()  # 0=Mon .. 6=Sun
+{
+  "seed_source": "POSOCO/Grid-India daily state Energy Met via robbieandrew.github.io/india",
+  "seed_rows_total_days": 5083,
+  "seed_columns": 145,
+  "seed_days_used": 365,
+  "states": 12,
+  "meters": 15000,
+  "raw_reading_rows": 5488688,
+  "clean_rows_expected": 5475000,
+  "null_kwh_injected": 81920,
+  "glitches_injected": 2743,
+  "duplicates_injected": 13688,
+  "theft_meters": 750,
+  "confuser_meters": 1994,
+  "csv_mb": 363.1,
+  "parquet_mb": 92.0
+}
+state
+Karnataka        2389
+Maharashtra      1855
+Uttar Pradesh    1531
+Tamil Nadu       1473
+Telangana        1357
+Gujarat          1246
+Delhi            1172
+West Bengal      1051
+Rajasthan         875
+Kerala            734
+Punjab            729
+Bihar             588
+category
+Agricultural      754
+Commercial       2659
+Domestic        10387
+Industrial       1200
+theft_type
+PARTIAL_BYPASS         257
+INTERMITTENT_TAMPER    205
+NIGHT_BYPASS           150
+GRADUAL_DRIFT          138

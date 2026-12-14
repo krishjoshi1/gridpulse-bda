@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+seed/
+data/
+*.parquet
+readings_raw.csv

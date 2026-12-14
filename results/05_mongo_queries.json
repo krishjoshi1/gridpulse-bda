@@ -1,0 +1,414 @@
+{
+  "Q1": {
+    "title": "Total billed amount (Rs) per consumer category",
+    "collection": "bills",
+    "mongosh": "db.bills.aggregate([\n  {\n    $group: {\n      _id: \"$category\",\n      total_revenue_inr: {\n        $sum: \"$amount_inr\"\n      },\n      total_units_kwh: {\n        $sum: \"$units_kwh\"\n      },\n      bills: {\n        $sum: 1\n      }\n    }\n  },\n  {\n    $project: {\n      _id: 0,\n      category: \"$_id\",\n      total_revenue_inr: {\n        $round: [\"$total_revenue_inr\", 0]\n      },\n      total_units_kwh: {\n        $round: [\"$total_units_kwh\", 0]\n      },\n      bills: 1\n    }\n  },\n  {\n    $sort: {\n      total_revenue_inr: -1\n    }\n  }\n])",
+    "seconds": 0.07,
+    "rows": [
+      {
+        "bills": 14400,
+        "category": "Industrial",
+        "total_revenue_inr": 798158686.0,
+        "total_units_kwh": 102352813.0
+      },
+      {
+        "bills": 31908,
+        "category": "Commercial",
+        "total_revenue_inr": 322465425.0,
+        "total_units_kwh": 32519457.0
+      },
+      {
+        "bills": 124644,
+        "category": "Domestic",
+        "total_revenue_inr": 191080010.0,
+        "total_units_kwh": 28819551.0
+      },
+      {
+        "bills": 9048,
+        "category": "Agricultural",
+        "total_revenue_inr": 16507699.0,
+        "total_units_kwh": 7982398.0
+      }
+    ]
+  },
+  "Q2a": {
+    "title": "Top-5 high-value consumers (yearly bill > Rs 5 lakh)",
+    "collection": "bills",
+    "mongosh": "db.bills.aggregate([\n  {\n    $group: {\n      _id: \"$meter_id\",\n      category: {\n        $first: \"$category\"\n      },\n      state: {\n        $first: \"$state\"\n      },\n      annual_bill_inr: {\n        $sum: \"$amount_inr\"\n      }\n    }\n  },\n  {\n    $match: {\n      annual_bill_inr: {\n        $gt: 500000\n      }\n    }\n  },\n  {\n    $sort: {\n      annual_bill_inr: -1\n    }\n  },\n  {\n    $limit: 5\n  },\n  {\n    $project: {\n      _id: 0,\n      meter_id: \"$_id\",\n      category: 1,\n      state: 1,\n      annual_bill_inr: {\n        $round: [\"$annual_bill_inr\", 0]\n      }\n    }\n  }\n])",
+    "seconds": 0.07,
+    "rows": [
+      {
+        "category": "Industrial",
+        "state": "Telangana",
+        "meter_id": "MTR014123",
+        "annual_bill_inr": 2472249.0
+      },
+      {
+        "category": "Industrial",
+        "state": "West Bengal",
+        "meter_id": "MTR002642",
+        "annual_bill_inr": 2450969.0
+      },
+      {
+        "category": "Industrial",
+        "state": "Maharashtra",
+        "meter_id": "MTR002696",
+        "annual_bill_inr": 2443270.0
+      },
+      {
+        "category": "Industrial",
+        "state": "Maharashtra",
+        "meter_id": "MTR013328",
+        "annual_bill_inr": 2329012.0
+      },
+      {
+        "category": "Industrial",
+        "state": "Maharashtra",
+        "meter_id": "MTR006464",
+        "annual_bill_inr": 2242392.0
+      }
+    ]
+  },
+  "Q2b": {
+    "title": "How many high-value consumers, by category",
+    "collection": "bills",
+    "mongosh": "db.bills.aggregate([\n  {\n    $group: {\n      _id: \"$meter_id\",\n      category: {\n        $first: \"$category\"\n      },\n      annual_bill_inr: {\n        $sum: \"$amount_inr\"\n      }\n    }\n  },\n  {\n    $match: {\n      annual_bill_inr: {\n        $gt: 500000\n      }\n    }\n  },\n  {\n    $group: {\n      _id: \"$category\",\n      high_value_meters: {\n        $sum: 1\n      },\n      their_revenue_inr: {\n        $sum: \"$annual_bill_inr\"\n      }\n    }\n  },\n  {\n    $project: {\n      _id: 0,\n      category: \"$_id\",\n      high_value_meters: 1,\n      their_revenue_inr: {\n        $round: [\"$their_revenue_inr\", 0]\n      }\n    }\n  },\n  {\n    $sort: {\n      high_value_meters: -1\n    }\n  }\n])",
+    "seconds": 0.06,
+    "rows": [
+      {
+        "high_value_meters": 732,
+        "category": "Industrial",
+        "their_revenue_inr": 629112855.0
+      },
+      {
+        "high_value_meters": 6,
+        "category": "Commercial",
+        "their_revenue_inr": 3197446.0
+      }
+    ]
+  },
+  "Q3": {
+    "title": "Category with the highest total sales",
+    "collection": "bills",
+    "mongosh": "db.bills.aggregate([\n  {\n    $group: {\n      _id: \"$category\",\n      total_revenue_inr: {\n        $sum: \"$amount_inr\"\n      },\n      total_units_kwh: {\n        $sum: \"$units_kwh\"\n      },\n      bills: {\n        $sum: 1\n      }\n    }\n  },\n  {\n    $sort: {\n      total_revenue_inr: -1\n    }\n  },\n  {\n    $limit: 1\n  }\n])",
+    "seconds": 0.06,
+    "rows": [
+      {
+        "_id": "Industrial",
+        "total_revenue_inr": 798158685.88,
+        "total_units_kwh": 102352813.16,
+        "bills": 14400
+      }
+    ]
+  },
+  "Q3b": {
+    "title": "Bonus: top-3 states by revenue",
+    "collection": "bills",
+    "mongosh": "db.bills.aggregate([\n  {\n    $group: {\n      _id: \"$state\",\n      revenue_inr: {\n        $sum: \"$amount_inr\"\n      }\n    }\n  },\n  {\n    $sort: {\n      revenue_inr: -1\n    }\n  },\n  {\n    $limit: 3\n  },\n  {\n    $project: {\n      _id: 0,\n      state: \"$_id\",\n      revenue_inr: {\n        $round: [\"$revenue_inr\", 0]\n      }\n    }\n  }\n])",
+    "seconds": 0.05,
+    "rows": [
+      {
+        "state": "Karnataka",
+        "revenue_inr": 228374741.0
+      },
+      {
+        "state": "Maharashtra",
+        "revenue_inr": 198602551.0
+      },
+      {
+        "state": "Uttar Pradesh",
+        "revenue_inr": 134531725.0
+      }
+    ]
+  },
+  "Q4": {
+    "title": "MODIFIED query: revenue of category = \"Commercial\" by state",
+    "collection": "bills",
+    "mongosh": "db.bills.aggregate([\n  {\n    $match: {\n      category: \"Commercial\"\n    }\n  },\n  {\n    $group: {\n      _id: \"$state\",\n      revenue_inr: {\n        $sum: \"$amount_inr\"\n      },\n      units_kwh: {\n        $sum: \"$units_kwh\"\n      },\n      meters: {\n        $addToSet: \"$meter_id\"\n      }\n    }\n  },\n  {\n    $project: {\n      _id: 0,\n      state: \"$_id\",\n      revenue_inr: {\n        $round: [\"$revenue_inr\", 0]\n      },\n      units_kwh: {\n        $round: [\"$units_kwh\", 0]\n      },\n      meters: {\n        $size: \"$meters\"\n      }\n    }\n  },\n  {\n    $sort: {\n      revenue_inr: -1\n    }\n  },\n  {\n    $limit: 5\n  }\n])",
+    "seconds": 0.02,
+    "rows": [
+      {
+        "state": "Karnataka",
+        "revenue_inr": 52365355.0,
+        "units_kwh": 5184329.0,
+        "meters": 431
+      },
+      {
+        "state": "Maharashtra",
+        "revenue_inr": 44955311.0,
+        "units_kwh": 3896156.0,
+        "meters": 312
+      },
+      {
+        "state": "Uttar Pradesh",
+        "revenue_inr": 30470909.0,
+        "units_kwh": 3166689.0,
+        "meters": 269
+      },
+      {
+        "state": "Telangana",
+        "revenue_inr": 29472042.0,
+        "units_kwh": 3065789.0,
+        "meters": 241
+      },
+      {
+        "state": "Delhi",
+        "revenue_inr": 28724833.0,
+        "units_kwh": 2718017.0,
+        "meters": 203
+      }
+    ]
+  },
+  "Q4b": {
+    "title": "Same function, new input: category = \"Domestic\"",
+    "collection": "bills",
+    "mongosh": "db.bills.aggregate([\n  {\n    $match: {\n      category: \"Domestic\"\n    }\n  },\n  {\n    $group: {\n      _id: \"$state\",\n      revenue_inr: {\n        $sum: \"$amount_inr\"\n      },\n      units_kwh: {\n        $sum: \"$units_kwh\"\n      },\n      meters: {\n        $addToSet: \"$meter_id\"\n      }\n    }\n  },\n  {\n    $project: {\n      _id: 0,\n      state: \"$_id\",\n      revenue_inr: {\n        $round: [\"$revenue_inr\", 0]\n      },\n      units_kwh: {\n        $round: [\"$units_kwh\", 0]\n      },\n      meters: {\n        $size: \"$meters\"\n      }\n    }\n  },\n  {\n    $sort: {\n      revenue_inr: -1\n    }\n  },\n  {\n    $limit: 5\n  }\n])",
+    "seconds": 0.07,
+    "rows": [
+      {
+        "state": "Karnataka",
+        "revenue_inr": 30747238.0,
+        "units_kwh": 4554409.0,
+        "meters": 1636
+      },
+      {
+        "state": "Maharashtra",
+        "revenue_inr": 27038128.0,
+        "units_kwh": 3508655.0,
+        "meters": 1275
+      },
+      {
+        "state": "Uttar Pradesh",
+        "revenue_inr": 18849606.0,
+        "units_kwh": 2921329.0,
+        "meters": 1062
+      },
+      {
+        "state": "Telangana",
+        "revenue_inr": 17372208.0,
+        "units_kwh": 2680194.0,
+        "meters": 936
+      },
+      {
+        "state": "Tamil Nadu",
+        "revenue_inr": 17181946.0,
+        "units_kwh": 2824470.0,
+        "meters": 1034
+      }
+    ]
+  },
+  "Q5": {
+    "title": "Monthly consumption (GWh) and revenue (Rs crore)",
+    "collection": "bills",
+    "mongosh": "db.bills.aggregate([\n  {\n    $group: {\n      _id: \"$month\",\n      units_kwh: {\n        $sum: \"$units_kwh\"\n      },\n      revenue_inr: {\n        $sum: \"$amount_inr\"\n      }\n    }\n  },\n  {\n    $project: {\n      _id: 0,\n      month: \"$_id\",\n      units_gwh: {\n        $round: [\n          {\n            $divide: [\"$units_kwh\", 1000000.0]\n          },\n          2\n        ]\n      },\n      revenue_cr: {\n        $round: [\n          {\n            $divide: [\"$revenue_inr\", 10000000.0]\n          },\n          2\n        ]\n      }\n    }\n  },\n  {\n    $sort: {\n      month: 1\n    }\n  }\n])",
+    "seconds": 0.05,
+    "rows": [
+      {
+        "month": "2025-01",
+        "units_gwh": 14.37,
+        "revenue_cr": 11.15
+      },
+      {
+        "month": "2025-02",
+        "units_gwh": 13.33,
+        "revenue_cr": 10.31
+      },
+      {
+        "month": "2025-03",
+        "units_gwh": 15.07,
+        "revenue_cr": 11.66
+      },
+      {
+        "month": "2025-04",
+        "units_gwh": 14.75,
+        "revenue_cr": 11.41
+      },
+      {
+        "month": "2025-05",
+        "units_gwh": 14.88,
+        "revenue_cr": 11.51
+      },
+      {
+        "month": "2025-06",
+        "units_gwh": 14.53,
+        "revenue_cr": 11.22
+      },
+      {
+        "month": "2025-07",
+        "units_gwh": 15.06,
+        "revenue_cr": 11.65
+      },
+      {
+        "month": "2025-08",
+        "units_gwh": 14.62,
+        "revenue_cr": 11.3
+      },
+      {
+        "month": "2025-09",
+        "units_gwh": 14.32,
+        "revenue_cr": 11.06
+      },
+      {
+        "month": "2025-10",
+        "units_gwh": 13.75,
+        "revenue_cr": 10.65
+      },
+      {
+        "month": "2025-11",
+        "units_gwh": 12.95,
+        "revenue_cr": 10.03
+      },
+      {
+        "month": "2025-12",
+        "units_gwh": 14.03,
+        "revenue_cr": 10.88
+      }
+    ]
+  },
+  "Q6": {
+    "title": "NTL (theft) suspect detection + confusion matrix vs inspection labels",
+    "collection": "readings",
+    "mongosh": "db.readings.aggregate([\n  {\n    $match: {\n      $or: [\n        {\n          date: {\n            $lt: ISODate(\"2025-04-01\")\n          }\n        },\n        {\n          date: {\n            $gte: ISODate(\"2025-10-01\")\n          }\n        }\n      ]\n    }\n  },\n  {\n    $group: {\n      _id: \"$meter_id\",\n      state: {\n        $first: \"$state\"\n      },\n      discom: {\n        $first: \"$discom\"\n      },\n      category: {\n        $first: \"$category\"\n      },\n      base_avg: {\n        $avg: {\n          $cond: [\n            {\n              $lt: [\"$date\", ISODate(\"2025-04-01\")]\n            },\n            \"$kwh\",\n            \"$$REMOVE\"\n          ]\n        }\n      },\n      recent_avg: {\n        $avg: {\n          $cond: [\n            {\n              $gte: [\"$date\", ISODate(\"2025-10-01\")]\n            },\n            \"$kwh\",\n            \"$$REMOVE\"\n          ]\n        }\n      }\n    }\n  },\n  {\n    $set: {\n      ratio: {\n        $divide: [\"$recent_avg\", \"$base_avg\"]\n      }\n    }\n  },\n  {\n    $setWindowFields: {\n      partitionBy: {\n        state: \"$state\",\n        category: \"$category\"\n      },\n      output: {\n        peer_median_ratio: {\n          $median: {\n            input: \"$ratio\",\n            method: \"approximate\"\n          }\n        }\n      }\n    }\n  },\n  {\n    $set: {\n      relative_ratio: {\n        $divide: [\"$ratio\", \"$peer_median_ratio\"]\n      }\n    }\n  },\n  {\n    $set: {\n      flagged: {\n        $lt: [\"$relative_ratio\", 0.7]\n      }\n    }\n  },\n  {\n    $lookup: {\n      from: \"meters\",\n      localField: \"_id\",\n      foreignField: \"_id\",\n      as: \"m\"\n    }\n  },\n  {\n    $set: {\n      actual_theft: {\n        $first: \"$m.label_theft\"\n      }\n    }\n  },\n  {\n    $group: {\n      _id: {\n        flagged: \"$flagged\",\n        actual_theft: \"$actual_theft\"\n      },\n      meters: {\n        $sum: 1\n      }\n    }\n  },\n  {\n    $project: {\n      _id: 0,\n      flagged: \"$_id.flagged\",\n      actual_theft: \"$_id.actual_theft\",\n      meters: 1\n    }\n  },\n  {\n    $sort: {\n      flagged: -1,\n      actual_theft: -1\n    }\n  }\n])",
+    "seconds": 2.07,
+    "rows": [
+      {
+        "meters": 707,
+        "flagged": true,
+        "actual_theft": true
+      },
+      {
+        "meters": 194,
+        "flagged": true,
+        "actual_theft": false
+      },
+      {
+        "meters": 43,
+        "flagged": false,
+        "actual_theft": true
+      },
+      {
+        "meters": 14056,
+        "flagged": false,
+        "actual_theft": false
+      }
+    ]
+  },
+  "Q6_metrics": {
+    "TP": 707,
+    "FP": 194,
+    "FN": 43,
+    "TN": 14056,
+    "precision": 0.785,
+    "recall": 0.943,
+    "f1": 0.856,
+    "cutoff": 0.7
+  },
+  "Q7": {
+    "title": "Estimated yearly revenue leakage (Rs lakh) of flagged meters, top-5 discoms",
+    "collection": "readings",
+    "mongosh": "db.readings.aggregate([\n  {\n    $match: {\n      $or: [\n        {\n          date: {\n            $lt: ISODate(\"2025-04-01\")\n          }\n        },\n        {\n          date: {\n            $gte: ISODate(\"2025-10-01\")\n          }\n        }\n      ]\n    }\n  },\n  {\n    $group: {\n      _id: \"$meter_id\",\n      state: {\n        $first: \"$state\"\n      },\n      discom: {\n        $first: \"$discom\"\n      },\n      category: {\n        $first: \"$category\"\n      },\n      base_avg: {\n        $avg: {\n          $cond: [\n            {\n              $lt: [\"$date\", ISODate(\"2025-04-01\")]\n            },\n            \"$kwh\",\n            \"$$REMOVE\"\n          ]\n        }\n      },\n      recent_avg: {\n        $avg: {\n          $cond: [\n            {\n              $gte: [\"$date\", ISODate(\"2025-10-01\")]\n            },\n            \"$kwh\",\n            \"$$REMOVE\"\n          ]\n        }\n      }\n    }\n  },\n  {\n    $set: {\n      ratio: {\n        $divide: [\"$recent_avg\", \"$base_avg\"]\n      }\n    }\n  },\n  {\n    $setWindowFields: {\n      partitionBy: {\n        state: \"$state\",\n        category: \"$category\"\n      },\n      output: {\n        peer_median_ratio: {\n          $median: {\n            input: \"$ratio\",\n            method: \"approximate\"\n          }\n        }\n      }\n    }\n  },\n  {\n    $set: {\n      relative_ratio: {\n        $divide: [\"$ratio\", \"$peer_median_ratio\"]\n      }\n    }\n  },\n  {\n    $match: {\n      relative_ratio: {\n        $lt: 0.7\n      }\n    }\n  },\n  {\n    $set: {\n      lost_kwh_per_day: {\n        $subtract: [\n          {\n            $multiply: [\"$base_avg\", \"$peer_median_ratio\"]\n          },\n          \"$recent_avg\"\n        ]\n      }\n    }\n  },\n  {\n    $set: {\n      leak_inr_per_year: {\n        $multiply: [\n          \"$lost_kwh_per_day\",\n          365,\n          {\n            $switch: {\n              branches: [\n                {\n                  case: {\n                    $eq: [\"$category\", \"Domestic\"]\n                  },\n                  then: 6.5\n                },\n                {\n                  case: {\n                    $eq: [\"$category\", \"Commercial\"]\n                  },\n                  then: 9.5\n                },\n                {\n                  case: {\n                    $eq: [\"$category\", \"Industrial\"]\n                  },\n                  then: 7.5\n                }\n              ],\n              default: 2.0\n            }\n          }\n        ]\n      }\n    }\n  },\n  {\n    $group: {\n      _id: {\n        state: \"$state\",\n        discom: \"$discom\"\n      },\n      flagged_meters: {\n        $sum: 1\n      },\n      est_leakage_inr: {\n        $sum: \"$leak_inr_per_year\"\n      }\n    }\n  },\n  {\n    $project: {\n      _id: 0,\n      state: \"$_id.state\",\n      discom: \"$_id.discom\",\n      flagged_meters: 1,\n      est_leakage_lakh_inr_per_year: {\n        $round: [\n          {\n            $divide: [\"$est_leakage_inr\", 100000]\n          },\n          1\n        ]\n      }\n    }\n  },\n  {\n    $sort: {\n      est_leakage_lakh_inr_per_year: -1\n    }\n  },\n  {\n    $limit: 5\n  }\n])",
+    "seconds": 1.91,
+    "rows": [
+      {
+        "flagged_meters": 156,
+        "state": "Karnataka",
+        "discom": "BESCOM",
+        "est_leakage_lakh_inr_per_year": 42.1
+      },
+      {
+        "flagged_meters": 102,
+        "state": "Maharashtra",
+        "discom": "MSEDCL",
+        "est_leakage_lakh_inr_per_year": 39.9
+      },
+      {
+        "flagged_meters": 84,
+        "state": "Uttar Pradesh",
+        "discom": "UPPCL",
+        "est_leakage_lakh_inr_per_year": 35.7
+      },
+      {
+        "flagged_meters": 88,
+        "state": "Tamil Nadu",
+        "discom": "TNPDCL",
+        "est_leakage_lakh_inr_per_year": 35.6
+      },
+      {
+        "flagged_meters": 72,
+        "state": "Delhi",
+        "discom": "BSES",
+        "est_leakage_lakh_inr_per_year": 31.7
+      }
+    ]
+  },
+  "Q8_index": {
+    "before": {
+      "stage": "COLLSCAN",
+      "docs_examined": 5475000,
+      "docs_returned": 30,
+      "millis": 1246
+    },
+    "after": {
+      "stage": "IXSCAN",
+      "docs_examined": 30,
+      "docs_returned": 30,
+      "millis": 3
+    }
+  },
+  "Q6_time_with_index": 4.34,
+  "Q7_total": [
+    {
+      "_id": null,
+      "meters": 901,
+      "lakh": 308.0
+    }
+  ],
+  "db_counts": {
+    "meters": 15000,
+    "bills": 180000,
+    "readings": 5475000
+  },
+  "sample_docs": {
+    "meters": {
+      "_id": "MTR000003",
+      "state": "Rajasthan",
+      "discom": "JVVNL",
+      "city": "Jaipur",
+      "category": "Domestic",
+      "sanctioned_load_kw": 2.6,
+      "install_year": 2017,
+      "label_theft": true,
+      "theft_type": "INTERMITTENT_TAMPER",
+      "theft_start_date": "2025-07-13 00:00:00",
+      "legit_confuser": null
+    },
+    "bills": {
+      "_id": "B-2025-07-MTR000040",
+      "meter_id": "MTR000040",
+      "state": "Gujarat",
+      "discom": "UGVCL",
+      "category": "Commercial",
+      "month": "2025-07",
+      "units_kwh": 1791.75,
+      "days_billed": 31,
+      "amount_inr": 15427.46
+    },
+    "readings": {
+      "_id": 44531,
+      "meter_id": "MTR000123",
+      "state": "Karnataka",
+      "discom": "BESCOM",
+      "category": "Domestic",
+      "date": "2025-01-01 00:00:00",
+      "kwh": 8.7,
+      "peak_kwh": 3.246,
+      "offpeak_kwh": 5.454,
+      "max_demand_kw": 0.92,
+      "avg_voltage": 233.1,
+      "power_factor": 0.905,
+      "tamper_event": false,
+      "was_imputed": false,
+      "month": "2025-01"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "meters": {
+    "documents": 15000,
+    "seconds": 2.9
+  },
+  "bills": {
+    "documents": 180000,
+    "seconds": 1.2
+  },
+  "readings": {
+    "documents": 5475000,
+    "seconds": 39.8
+  },
+  "db_storage_mb": 420.6,
+  "db_data_mb": 1505.5
+}

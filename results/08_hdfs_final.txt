@@ -1,0 +1,33 @@
+$ hdfs dfs -ls -h /gridpulse/curated
+Found 3 items
+drwxr-xr-x   - krishjoshi supergroup          0 2026-12-12 00:24 /gridpulse/curated/bills
+drwxr-xr-x   - krishjoshi supergroup          0 2026-12-12 00:23 /gridpulse/curated/meters
+drwxr-xr-x   - krishjoshi supergroup          0 2026-12-12 00:24 /gridpulse/curated/readings
+
+$ hdfs dfs -ls /gridpulse/curated/readings | head
+Found 13 items
+-rw-r--r--   1 krishjoshi supergroup          0 2026-12-12 00:24 /gridpulse/curated/readings/_SUCCESS
+drwxr-xr-x   - krishjoshi supergroup          0 2026-12-12 00:24 /gridpulse/curated/readings/month=2025-01
+drwxr-xr-x   - krishjoshi supergroup          0 2026-12-12 00:24 /gridpulse/curated/readings/month=2025-02
+drwxr-xr-x   - krishjoshi supergroup          0 2026-12-12 00:24 /gridpulse/curated/readings/month=2025-03
+drwxr-xr-x   - krishjoshi supergroup          0 2026-12-12 00:24 /gridpulse/curated/readings/month=2025-04
+
+$ hdfs dfs -du -h /gridpulse
+2.0 M    6.1 M    /gridpulse/analytics
+103.1 M  103.1 M  /gridpulse/curated
+434.9 M  434.9 M  /gridpulse/raw
+
+$ hdfs dfsadmin -report (summary)
+Configured Capacity: 245107195904 (228.27 GB)
+DFS Used: 571015990 (544.56 MB)
+Replicated Blocks:
+Live datanodes (1):
+Name: 127.0.0.1:9866 (localhost)
+Configured Capacity: 245107195904 (228.27 GB)
+
+21395 NameNode
+23133 Jps
+21454 DataNode
+21395 NameNode
+21454 DataNode
+23134 Jps
