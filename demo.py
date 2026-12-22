@@ -1,15 +1,20 @@
-"""Live demo of the BDA queries.   python demo.py q1 | q2 1000000 | q3 | q4 Industrial | q6 0.5"""
-import sys, json, time
+"""Live demo of the BDA queries.   bash demo.sh q1 | q2 1000000 | q3 | q4 Industrial | q6 0.5
+Theft risk score:   risk | risk top 10 | risk MTR001443 | risk high 80 | risk check | risk query"""
+import os, sys, json, time
 from datetime import datetime
 from pymongo import MongoClient
 
-db = MongoClient("mongodb://127.0.0.1:27017", serverSelectionTimeoutMS=20000)["gridpulse"]
+db = MongoClient(os.environ.get("GRIDPULSE_MONGO", "mongodb://127.0.0.1:27018"), serverSelectionTimeoutMS=20000)["gridpulse"]
 cmd = sys.argv[1].lower() if len(sys.argv) > 1 else "q1"
 arg = sys.argv[2] if len(sys.argv) > 2 else None
 total = {"$group": {"_id": "$category", "revenue_inr": {"$sum": "$amount_inr"}}}
 by_revenue = {"$sort": {"revenue_inr": -1}}
 
-if cmd == "q1":
+if cmd == "risk":
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "code"))
+    import risk_score
+    risk_score.run(db, sys.argv[2:]); sys.exit()
+elif cmd == "q1":
     coll, p = db.bills, [total, by_revenue]
 elif cmd == "q2":
     limit = float(arg or 500000)

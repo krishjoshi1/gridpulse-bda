@@ -6,10 +6,28 @@ Team: Krish Joshi (1BM24CD030) · Zoori Khanum (1BM24CD070) · Sanjita S (1BM24C
 |---|---|
 | `deck/GridPulse_AI_BDA_AAT.pptx` | 25-slide presentation |
 | `deck/GridPulse_AI_BDA_AAT.pdf` | Same deck as PDF |
+| `deck/GridPulse_Theft_Risk_Score.pdf` | 8 slides on the new Theft Risk Score feature (editable copy: `GridPulse_Theft_Risk_Score_no_notes.pptx`) |
 | `AAT_Documentation.md` | Documentation for submission: queries, outputs, observations |
 | `results/` | Raw outputs of every real run (JSON/TXT) – the deck and docs are generated from these |
 | `demo.py` | Runs the main queries live, e.g. `python demo.py q4 Industrial` (needs MongoDB with the data loaded) |
 | `code/` | All scripts (numbered in running order) |
+
+## Theft Risk Score
+`code/risk_score.py` gives every meter a score from 0 to 100 (High, Medium, Low) in one MongoDB aggregation pipeline.
+It adds points for a usage drop compared with similar meters, tamper events, and a fall in night usage.
+
+On the simulated dataset the High list has 703 meters: 686 thieves and 17 false alarms (the older Q6 rule: 901 meters, 194 false alarms).
+
+```bash
+python demo.py risk                # score every meter
+python demo.py risk top 10         # inspection list
+python demo.py risk MTR001443      # one meter and its reasons
+python demo.py risk high 80        # change the High limit
+python demo.py risk check          # compare with the simulated theft labels
+```
+`demo.py` connects to `mongodb://127.0.0.1:27018`. If you loaded the data with the pipeline below, set `GRIDPULSE_MONGO=mongodb://127.0.0.1:27017`.
+`code/10_reload_demo_db.py` rebuilds the database from the dataset CSV files without HDFS or Spark (needs pandas and pymongo).
+`demo.sh` is a shortcut that expects `mongod`, `venv/` and `mongo-data/` in a local `tools/` folder.
 
 ## Run order (`code/00_run_pipeline.sh` does 1–6)
 1. `01_generate_dataset.py` – expands the real POSOCO seed into 15,000 meters × 365 days

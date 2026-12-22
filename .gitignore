@@ -4,3 +4,5 @@ seed/
 data/
 *.parquet
 readings_raw.csv
+tools/
+private/

@@ -1,0 +1,454 @@
+{
+  "seconds": 5.4,
+  "all": {
+    "High": {
+      "meters": 703,
+      "thieves": 686
+    },
+    "Medium": {
+      "meters": 523,
+      "thieves": 64
+    },
+    "Low": {
+      "meters": 13774,
+      "thieves": 0
+    }
+  },
+  "held_out": {
+    "High": {
+      "meters": 336,
+      "thieves": 328
+    },
+    "Medium": {
+      "meters": 232,
+      "thieves": 34
+    },
+    "Low": {
+      "meters": 6932,
+      "thieves": 0
+    }
+  },
+  "by_type": {
+    "NORMAL": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 12256
+    },
+    "VACATION": {
+      "High": 0,
+      "Medium": 79,
+      "Low": 1061
+    },
+    "GRADUAL_DRIFT": {
+      "High": 100,
+      "Medium": 38,
+      "Low": 0
+    },
+    "ROOFTOP_SOLAR": {
+      "High": 17,
+      "Medium": 380,
+      "Low": 30
+    },
+    "OCCUPANCY_INCREASE": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 427
+    },
+    "PARTIAL_BYPASS": {
+      "High": 256,
+      "Medium": 1,
+      "Low": 0
+    },
+    "INTERMITTENT_TAMPER": {
+      "High": 198,
+      "Medium": 7,
+      "Low": 0
+    },
+    "NIGHT_BYPASS": {
+      "High": 132,
+      "Medium": 18,
+      "Low": 0
+    }
+  },
+  "high_80": {
+    "High": 235,
+    "Medium": 991,
+    "Low": 13774
+  },
+  "high_80_check": {
+    "High": {
+      "meters": 235,
+      "thieves": 235
+    },
+    "Medium": {
+      "meters": 991,
+      "thieves": 515
+    },
+    "Low": {
+      "meters": 13774,
+      "thieves": 0
+    }
+  },
+  "top": [
+    {
+      "_id": "MTR003747",
+      "state": "Maharashtra",
+      "discom": "MSEDCL",
+      "category": "Domestic",
+      "tamper_events": 4,
+      "drop_points": 60,
+      "tamper_points": 25,
+      "night_points": 15,
+      "score": 100,
+      "level": "High",
+      "before_kwh": 16.37,
+      "after_kwh": 8.44,
+      "drop_pct": 40.1,
+      "night_shift": 30.6
+    },
+    {
+      "_id": "MTR006326",
+      "state": "Maharashtra",
+      "discom": "MSEDCL",
+      "category": "Commercial",
+      "tamper_events": 3,
+      "drop_points": 60,
+      "tamper_points": 25,
+      "night_points": 15,
+      "score": 100,
+      "level": "High",
+      "before_kwh": 30.52,
+      "after_kwh": 16.76,
+      "drop_pct": 40.0,
+      "night_shift": 36.6
+    },
+    {
+      "_id": "MTR000482",
+      "state": "Maharashtra",
+      "discom": "MSEDCL",
+      "category": "Domestic",
+      "tamper_events": 2,
+      "drop_points": 60,
+      "tamper_points": 15,
+      "night_points": 15,
+      "score": 90,
+      "level": "High",
+      "before_kwh": 7.5,
+      "after_kwh": 3.69,
+      "drop_pct": 42.9,
+      "night_shift": 31.4
+    },
+    {
+      "_id": "MTR008707",
+      "state": "Karnataka",
+      "discom": "BESCOM",
+      "category": "Domestic",
+      "tamper_events": 2,
+      "drop_points": 60,
+      "tamper_points": 15,
+      "night_points": 15,
+      "score": 90,
+      "level": "High",
+      "before_kwh": 5.27,
+      "after_kwh": 2.5,
+      "drop_pct": 42.0,
+      "night_shift": 29.4
+    },
+    {
+      "_id": "MTR003447",
+      "state": "Gujarat",
+      "discom": "UGVCL",
+      "category": "Domestic",
+      "tamper_events": 2,
+      "drop_points": 60,
+      "tamper_points": 15,
+      "night_points": 15,
+      "score": 90,
+      "level": "High",
+      "before_kwh": 7.86,
+      "after_kwh": 4.41,
+      "drop_pct": 40.9,
+      "night_shift": 32.0
+    },
+    {
+      "_id": "MTR014005",
+      "state": "Karnataka",
+      "discom": "BESCOM",
+      "category": "Industrial",
+      "tamper_events": 2,
+      "drop_points": 60,
+      "tamper_points": 15,
+      "night_points": 15,
+      "score": 90,
+      "level": "High",
+      "before_kwh": 145.23,
+      "after_kwh": 81.38,
+      "drop_pct": 40.5,
+      "night_shift": 28.4
+    },
+    {
+      "_id": "MTR005334",
+      "state": "Maharashtra",
+      "discom": "MSEDCL",
+      "category": "Domestic",
+      "tamper_events": 2,
+      "drop_points": 60,
+      "tamper_points": 15,
+      "night_points": 15,
+      "score": 90,
+      "level": "High",
+      "before_kwh": 7.82,
+      "after_kwh": 4.03,
+      "drop_pct": 40.2,
+      "night_shift": 30.5
+    },
+    {
+      "_id": "MTR003381",
+      "state": "Tamil Nadu",
+      "discom": "TNPDCL",
+      "category": "Domestic",
+      "tamper_events": 5,
+      "drop_points": 60,
+      "tamper_points": 25,
+      "night_points": 0,
+      "score": 85,
+      "level": "High",
+      "before_kwh": 5.42,
+      "after_kwh": 1.57,
+      "drop_pct": 68.9,
+      "night_shift": -0.6
+    },
+    {
+      "_id": "MTR014185",
+      "state": "Kerala",
+      "discom": "KSEB",
+      "category": "Domestic",
+      "tamper_events": 22,
+      "drop_points": 60,
+      "tamper_points": 25,
+      "night_points": 0,
+      "score": 85,
+      "level": "High",
+      "before_kwh": 10.24,
+      "after_kwh": 2.98,
+      "drop_pct": 68.2,
+      "night_shift": 0.1
+    },
+    {
+      "_id": "MTR008435",
+      "state": "West Bengal",
+      "discom": "WBSEDCL",
+      "category": "Domestic",
+      "tamper_events": 6,
+      "drop_points": 60,
+      "tamper_points": 25,
+      "night_points": 0,
+      "score": 85,
+      "level": "High",
+      "before_kwh": 12.71,
+      "after_kwh": 4.09,
+      "drop_pct": 67.7,
+      "night_shift": 0.6
+    }
+  ],
+  "examples": {
+    "MTR001443": {
+      "_id": "MTR001443",
+      "state": "Karnataka",
+      "discom": "BESCOM",
+      "category": "Domestic",
+      "tamper_events": 1,
+      "drop_points": 45,
+      "tamper_points": 10,
+      "night_points": 15,
+      "score": 70,
+      "level": "High",
+      "before_kwh": 10.41,
+      "after_kwh": 5.96,
+      "drop_pct": 30.1,
+      "night_shift": 32.2,
+      "months": [
+        {
+          "month": "2025-01",
+          "units_kwh": 298.34
+        },
+        {
+          "month": "2025-02",
+          "units_kwh": 288.19
+        },
+        {
+          "month": "2025-03",
+          "units_kwh": 349.95
+        },
+        {
+          "month": "2025-04",
+          "units_kwh": 271.14
+        },
+        {
+          "month": "2025-05",
+          "units_kwh": 240.44
+        },
+        {
+          "month": "2025-06",
+          "units_kwh": 219.4
+        },
+        {
+          "month": "2025-07",
+          "units_kwh": 196.95
+        },
+        {
+          "month": "2025-08",
+          "units_kwh": 155.8
+        },
+        {
+          "month": "2025-09",
+          "units_kwh": 166.83
+        },
+        {
+          "month": "2025-10",
+          "units_kwh": 158.98
+        },
+        {
+          "month": "2025-11",
+          "units_kwh": 190.37
+        },
+        {
+          "month": "2025-12",
+          "units_kwh": 198.53
+        }
+      ]
+    },
+    "MTR010365": {
+      "_id": "MTR010365",
+      "state": "Karnataka",
+      "discom": "BESCOM",
+      "category": "Domestic",
+      "tamper_events": 0,
+      "drop_points": 30,
+      "tamper_points": 0,
+      "night_points": 0,
+      "score": 30,
+      "level": "Medium",
+      "before_kwh": 3.61,
+      "after_kwh": 2.28,
+      "drop_pct": 22.8,
+      "night_shift": 0.0,
+      "months": [
+        {
+          "month": "2025-01",
+          "units_kwh": 99.04
+        },
+        {
+          "month": "2025-02",
+          "units_kwh": 102.82
+        },
+        {
+          "month": "2025-03",
+          "units_kwh": 122.89
+        },
+        {
+          "month": "2025-04",
+          "units_kwh": 105.72
+        },
+        {
+          "month": "2025-05",
+          "units_kwh": 89.63
+        },
+        {
+          "month": "2025-06",
+          "units_kwh": 80.89
+        },
+        {
+          "month": "2025-07",
+          "units_kwh": 87.49
+        },
+        {
+          "month": "2025-08",
+          "units_kwh": 65.61
+        },
+        {
+          "month": "2025-09",
+          "units_kwh": 67.11
+        },
+        {
+          "month": "2025-10",
+          "units_kwh": 62.8
+        },
+        {
+          "month": "2025-11",
+          "units_kwh": 72.57
+        },
+        {
+          "month": "2025-12",
+          "units_kwh": 74.45
+        }
+      ]
+    },
+    "MTR008020": {
+      "_id": "MTR008020",
+      "state": "Uttar Pradesh",
+      "discom": "UPPCL",
+      "category": "Domestic",
+      "tamper_events": 0,
+      "drop_points": 0,
+      "tamper_points": 0,
+      "night_points": 0,
+      "score": 0,
+      "level": "Low",
+      "before_kwh": 6.12,
+      "after_kwh": 6.29,
+      "drop_pct": -1.1,
+      "night_shift": 0.3,
+      "months": [
+        {
+          "month": "2025-01",
+          "units_kwh": 188.77
+        },
+        {
+          "month": "2025-02",
+          "units_kwh": 156.4
+        },
+        {
+          "month": "2025-03",
+          "units_kwh": 205.99
+        },
+        {
+          "month": "2025-04",
+          "units_kwh": 224.89
+        },
+        {
+          "month": "2025-05",
+          "units_kwh": 269.14
+        },
+        {
+          "month": "2025-06",
+          "units_kwh": 285.65
+        },
+        {
+          "month": "2025-07",
+          "units_kwh": 305.31
+        },
+        {
+          "month": "2025-08",
+          "units_kwh": 277.52
+        },
+        {
+          "month": "2025-09",
+          "units_kwh": 262.65
+        },
+        {
+          "month": "2025-10",
+          "units_kwh": 209.13
+        },
+        {
+          "month": "2025-11",
+          "units_kwh": 168.62
+        },
+        {
+          "month": "2025-12",
+          "units_kwh": 201.38
+        }
+      ]
+    }
+  }
+}
